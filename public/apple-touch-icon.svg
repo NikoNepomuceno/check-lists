@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="Draftly app icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#1f2937" />
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="36" fill="url(#bg)" />
+  <path d="M50 40h53c20 0 35 15 35 34s-15 35-35 35H75v31H50V40zm25 47h28c7 0 12-5 12-11 0-7-5-12-12-12H75v23z" fill="#f8fafc"/>
+</svg>
