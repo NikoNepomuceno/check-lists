@@ -49,28 +49,42 @@ export function EditorDialog({
 }: EditorDialogProps) {
     return (
         <Dialog open={isOpen} onOpenChange={onOpenChange}>
-            <DialogContent className={cn('sm:max-w-[700px] max-h-[90vh] overflow-hidden flex flex-col p-0 border border-border-theme shadow-2xl transition-colors duration-500 rounded-none', newItemColor)}>
-                <DialogHeader className="p-4 sm:p-8 pb-4">
-                    <div className="flex items-start sm:items-center justify-between gap-3 mb-6">
+            <DialogContent
+                showCloseButton={false}
+                className={cn(
+                    'sm:max-w-[700px] max-h-[calc(100dvh-1rem)] sm:max-h-[90vh] overflow-hidden flex flex-col p-0 border border-border-theme shadow-2xl transition-colors duration-500 rounded-none',
+                    newItemColor
+                )}
+            >
+                <DialogHeader className="p-4 sm:p-8 pb-4 gap-4">
+                    <div className="flex items-start justify-between gap-3">
                         <Badge variant="outline" className="uppercase tracking-[0.2em] text-[10px] font-bold border-accent-theme text-accent-theme rounded-none px-3 py-1">
                             {newItemType}
                         </Badge>
-                        <div className="flex flex-wrap justify-end items-center gap-2 max-w-[220px] sm:max-w-none">
-                            {ITEM_COLORS.map((color) => (
-                                <button
-                                    key={color.value}
-                                    onClick={() => onColorChange(color.value)}
-                                    className={cn(
-                                        'w-5 h-5 rounded-full border transition-all',
-                                        color.value,
-                                        newItemColor === color.value
-                                            ? 'border-accent-theme scale-125 shadow-[0_0_10px_rgba(197,160,89,0.3)]'
-                                            : 'border-border-theme hover:scale-110'
-                                    )}
-                                    title={color.name}
-                                />
-                            ))}
-                        </div>
+                        <Button
+                            variant="ghost"
+                            size="icon-sm"
+                            onClick={() => onOpenChange(false)}
+                            className="shrink-0 rounded-none border border-border-theme/70 bg-bg-dark/40 text-text-muted hover:text-text-main hover:border-accent-theme/50 hover:bg-accent-dim/20"
+                        >
+                            <X className="w-4 h-4" />
+                        </Button>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-start gap-2">
+                        {ITEM_COLORS.map((color) => (
+                            <button
+                                key={color.value}
+                                onClick={() => onColorChange(color.value)}
+                                className={cn(
+                                    'w-5 h-5 rounded-full border transition-all',
+                                    color.value,
+                                    newItemColor === color.value
+                                        ? 'border-accent-theme scale-125 shadow-[0_0_10px_rgba(197,160,89,0.3)]'
+                                        : 'border-border-theme hover:scale-110'
+                                )}
+                                title={color.name}
+                            />
+                        ))}
                     </div>
                     <Input
                         placeholder="Entry Title"
@@ -84,7 +98,7 @@ export function EditorDialog({
                     </div>
                 </DialogHeader>
 
-                <ScrollArea className="flex-1 px-4 sm:px-8 py-4">
+                <ScrollArea className="flex-1 min-h-0 px-4 sm:px-8 py-4">
                     {newItemType === 'note' ? (
                         <Textarea
                             placeholder="Document your thoughts..."

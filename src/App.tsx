@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { AppHeader } from './components/app/AppHeader';
@@ -5,11 +6,15 @@ import { AppFilters } from './components/app/AppFilters';
 import { ItemGrid } from './components/app/ItemGrid';
 import { EmptyState } from './components/app/EmptyState';
 import { EditorDialog } from './components/app/EditorDialog';
+import { DeleteConfirmDialog } from './components/app/DeleteConfirmDialog';
 import { ExitConfirmDialog } from './components/app/ExitConfirmDialog';
 import { useItemsState } from './hooks/useItemsState';
 import { useEditorState } from './hooks/useEditorState';
+import { AppItem } from './types';
 
 export default function App() {
+  const [itemPendingDeletion, setItemPendingDeletion] = useState<AppItem | null>(null);
+
   const {
     setItems,
     expandedItemId,
@@ -81,7 +86,7 @@ export default function App() {
             expandedItemId={expandedItemId}
             onToggleExpand={toggleExpandedItem}
             onEdit={handleEditItem}
-            onDelete={handleDeleteItem}
+            onDelete={setItemPendingDeletion}
             onToggleChecklistItem={toggleChecklistItem}
           />
         ) : (
@@ -112,6 +117,24 @@ export default function App() {
         isOpen={isExitConfirmOpen}
         onOpenChange={setIsExitConfirmOpen}
         onExit={closeEditorImmediately}
+      />
+
+      <DeleteConfirmDialog
+        item={itemPendingDeletion}
+        isOpen={itemPendingDeletion !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setItemPendingDeletion(null);
+          }
+        }}
+        onConfirm={() => {
+          if (!itemPendingDeletion) {
+            return;
+          }
+
+          handleDeleteItem(itemPendingDeletion.id);
+          setItemPendingDeletion(null);
+        }}
       />
     </div>
   );

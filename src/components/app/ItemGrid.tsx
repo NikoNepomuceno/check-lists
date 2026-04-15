@@ -9,7 +9,7 @@ type ItemGridProps = {
     expandedItemId: string | null;
     onToggleExpand: (id: string) => void;
     onEdit: (item: AppItem) => void;
-    onDelete: (id: string) => void;
+    onDelete: (item: AppItem) => void;
     onToggleChecklistItem: (checklistId: string, itemId: string) => void;
 };
 

@@ -17,7 +17,7 @@ type ItemCardProps = {
     isExpanded: boolean;
     onToggleExpand: (id: string) => void;
     onEdit: (item: AppItem) => void;
-    onDelete: (id: string) => void;
+    onDelete: (item: AppItem) => void;
     onToggleChecklistItem: (checklistId: string, itemId: string) => void;
 };
 
@@ -52,7 +52,7 @@ export function ItemCard({
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" className="bg-panel-bg border-border-theme text-text-main">
                                 <DropdownMenuItem onClick={() => onEdit(item)} className="focus:bg-accent-dim focus:text-accent-theme">Edit</DropdownMenuItem>
-                                <DropdownMenuItem className="text-red-500 focus:bg-red-500/10 focus:text-red-500" onClick={() => onDelete(item.id)}>Delete</DropdownMenuItem>
+                                <DropdownMenuItem className="text-red-500 focus:bg-red-500/10 focus:text-red-500" onClick={() => onDelete(item)}>Delete</DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </div>
