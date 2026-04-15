@@ -1,4 +1,5 @@
 export type ItemType = 'note' | 'checklist';
+export type FilterTab = 'all' | ItemType;
 
 export interface ChecklistItem {
   id: string;
